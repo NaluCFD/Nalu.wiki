@@ -1,6 +1,6 @@
 ## Linux RH6
 
-The Linux platform installation instructions follow. Compilers and MPI are expected to be already installed. If they are not, please follow the open-mpi build instructions. Below, we are using openmpi-1.6.4 and gcc-4.7.2
+The Linux platform installation instructions follow. Compilers and MPI are expected to be already installed. If they are not, please follow the open-mpi build instructions. Below, we are using openmpi-1.8.8 and gcc-4.8.5
 
 ### Setup
 
