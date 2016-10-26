@@ -37,7 +37,7 @@ We assume the configure command will find the needed compilers
 	gmake
 	gmake install
 
-#### SuperLU, Version 2.9.2
+#### SuperLU, Version 4.3
 
 SuperLU is provided by [superlu](http://crd-legacy.lbl.gov/~xiaoye/SuperLU/)
 
