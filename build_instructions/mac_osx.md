@@ -59,7 +59,24 @@ For all non-HomeBrew packages, myPath above will be /usr/local/packages
 	mkdir /usr/local/packages
 	mkdir /usr/local/packages/install
 
-####yaml-cpp, 0.3.0
+#### yaml-cpp
+
+For versions of Nalu after the v1.1.0-release, Yaml is provided 
+under [github](https://github.com/jbeder/yaml-cpp)
+
+	cd $nalu_build_dir/packages
+	git clone https://github.com/jbeder/yaml-cpp
+
+Build yaml-cpp
+
+	cd $nalu_build_dir/packages/yaml-cpp
+	mkdir build
+	cd build
+	cmake -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_CXX_FLAGS=-std=c++11 -DCMAKE_CC_COMPILER=mpicc -DCMAKE_INSTALL_PREFIX=$nalu_build_dir/install ..
+	make
+	make install
+
+#### Pre-v1.1.0-release; yaml-cpp, Version 0.3.0
 
 Yaml is provided by [code.google.com](https://code.google.com/p/yaml-cpp/downloads/detail?name=yaml-cpp-0.3.0.tar.gz&can=2&q=)
 

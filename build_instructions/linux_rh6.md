@@ -108,7 +108,27 @@ Note: There must be a space before the semicolon at the end of the "using mpi" l
 	./b2 -j 4 2>&1 | tee boost_build_one
 	./b2 -j 4 install 2>&1 | tee boost_build_intall
 
-#### yaml-cpp, Version 0.3.0
+#### yaml-cpp
+
+For versions of Nalu after the v1.1.0-release, Yaml is provided 
+under [github](https://github.com/jbeder/yaml-cpp)
+
+	cd $nalu_build_dir/packages
+	git clone https://github.com/jbeder/yaml-cpp
+
+Build yaml-cpp
+
+	cd $nalu_build_dir/packages/yaml-cpp
+	mkdir build
+	cd build
+	cmake -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_CXX_FLAGS=-std=c++11 -DCMAKE_CC_COMPILER=mpicc -DCMAKE_INSTALL_PREFIX=$nalu_build_dir/install ..
+	make
+	make install
+
+#### Pre-v1.1.0-release; yaml-cpp, Version 0.3.0
+
+For all versions of Nalu at, or before the v1.1.0-release, the formal version of YAML is 0.3.0. There is no backward
+compatibility between the versions of YAML.
 
 Yaml is provided by [code.google.com](https://code.google.com/p/yaml-cpp/downloads/detail?name=yaml-cpp-0.3.0.tar.gz&can=2&q=)
 
