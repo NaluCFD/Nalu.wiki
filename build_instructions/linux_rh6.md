@@ -76,7 +76,7 @@ Now, make some new directories:
 
 #### libxml2, Version 2.9.2
 
-libxml2 is found [here](​http://www.xmlsoft.org/sources/)
+libxml2 is found [here](http://www.xmlsoft.org/sources/)
 
 	cd $nalu_build_dir/packages
 	curl -o libxml2-2.9.2.tar.gz http://www.xmlsoft.org/sources/libxml2-2.9.2.tar.gz
@@ -89,9 +89,11 @@ Build (note that python is not required and, hence, the -without-python otion to
 	make
 	make -k install
 
-#### boost, Version 1.55.0
+#### boost, Oldest Version 1.55.0, latest tested version 1.60.0
 
-boost is found [here](​http://www.boost.org/users/history/version_1_55_0.html)
+boost is found [here](http://www.boost.org) 
+
+Directions for a sample 1.55.0 are as follows:
 
 	cd $nalu_build_dir/packages
 	curl -o boost_1_55_0.tar.gz http://iweb.dl.sourceforge.net/project/boost/boost/1.55.0/boost_1_55_0.tar.gz
@@ -107,6 +109,17 @@ Note: There must be a space before the semicolon at the end of the "using mpi" l
 	./bootstrap.sh --prefix=$nalu_build_dir/install --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception 
 	./b2 -j 4 2>&1 | tee boost_build_one
 	./b2 -j 4 install 2>&1 | tee boost_build_intall
+
+For older versions, e.g., 1.60.0, the following is followed:
+
+        ./bootstrap.sh --prefix=$nalu_build_dir/install --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception
+
+Next, edit project-config.jam and add a using mpi, e.g,
+
+using mpi: /path/to/mpi/openmpi/bin/mpicc
+
+        ./b2 -j 4 2>&1 | tee boost_build_one
+        ./b2 -j 4 install 2>&1 | tee boost_build_intall
 
 #### yaml-cpp
 
